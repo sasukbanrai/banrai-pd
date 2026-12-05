@@ -360,6 +360,9 @@ async function downloadPNG(){
   // header
   let y=P; const g=x.createLinearGradient(P,0,W-P,0); g.addColorStop(0,'#1e3a8a'); g.addColorStop(1,'#2563eb');
   x.save(); x.shadowColor='rgba(15,23,42,.18)'; x.shadowBlur=24; x.shadowOffsetY=6; rr(P,y,W-2*P,head,40,g); x.restore();
+  const logo=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='assets/checkpd-logo.png'});
+  if(logo){const L=300,LX=W-P-48-L,LY=y+(head-L)/2; x.save(); x.shadowColor='rgba(0,0,0,.18)'; x.shadowBlur=20; x.shadowOffsetY=4; rr(LX,LY,L,L,36,'#e6e4f7'); x.restore();
+    x.save(); x.beginPath(); x.roundRect(LX,LY,L,L,36); x.clip(); x.drawImage(logo,LX,LY,L,L); x.restore();}
   T('ผลการคัดกรองโรคพาร์กินสัน',P+64,y+125,'600 66px Prompt','#fff');
   T('อำเภอบ้านไร่ จ.อุทัยธานี (รายตำบล)',P+64,y+222,'600 66px Prompt','#fff');
   T('ข้อมูล ณ วันที่ '+thDT(LAST.fetched_at),P+64,y+305,'400 42px Sarabun','rgba(255,255,255,.9)');
