@@ -40,7 +40,9 @@ h1,h2,h3,.num{font-family:"Prompt","Sarabun",sans-serif}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:20px}
 .btn{font:600 15px "Prompt",sans-serif;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--hero1);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.7;cursor:wait}
-.btn svg{width:18px;height:18px}.btn.spin svg{animation:sp 1s linear infinite}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.24)}.btn.spin svg{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:999px}
 .dot{width:8px;height:8px;border-radius:50%;background:#7ee0a3;box-shadow:0 0 0 3px rgba(126,224,163,.25)}
@@ -132,6 +134,8 @@ footer a{color:var(--brand)}
   <p>ติดตามยอดคัดกรองรายตำบลเทียบเป้า 30% ของประชากรอายุ 40 ปีขึ้นไป และเทียบกับอำเภออื่นในจังหวัด ข้อมูลจาก CheckPD</p>
   <div class="toolbar">
     <button class="btn" id="refresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>อัปเดตข้อมูลล่าสุด</button>
+    <button class="btn ghost" id="dl-png" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>ดาวน์โหลดภาพสรุป</button>
+    <button class="btn ghost" id="dl-csv" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>ดาวน์โหลด Excel</button>
     <span class="pill" id="pill"><span class="dot"></span><span id="status">กำลังโหลด…</span></span>
   </div>
 </div></header>
@@ -253,6 +257,7 @@ function render(D){
   const tt=rows.reduce((s,r)=>s+r.count,0), trk=rows.reduce((s,r)=>s+r.risk,0), tdone=rows.reduce((s,r)=>s+r.complete,0);
   const pop=rows.reduce((s,r)=>s+r.pop,0), goal=Math.round(pop*GOAL/100), cov=pop?r1(tt/pop*100):0, tavg=tt?trk/tt*100:0;
 
+  LAST={rows,fetched_at:D.fetched_at}; $('dl-png').disabled=false; $('dl-csv').disabled=false;
   // KPI
   for(const id of ['k-n','k-cov','k-risk','k-done'])$(id).classList.remove('skel');
   $('k-n').textContent=nI(tt); $('k-cov').textContent=nP(cov); $('k-risk').textContent=nI(trk); $('k-done').textContent=nP(tt?tdone/tt*100:null);
@@ -318,6 +323,83 @@ async function load(){
   }catch(e){pill.classList.add('err'); st.textContent='โหลดข้อมูลไม่สำเร็จ ลองกดอัปเดตอีกครั้ง'}
   finally{btn.disabled=false; btn.classList.remove('spin')}
 }
+
+// ---------- ดาวน์โหลดผลงาน ----------
+let LAST=null; // {rows, fetched_at}
+function perfRows(){
+  const rows=LAST.rows.map(r=>({name:r.name,goal:r.goal,count:r.count,left:Math.max(0,r.goal-r.count),pct:r.goal?r.count/r.goal*100:0}))
+    .sort((a,b)=>b.pct-a.pct);
+  const g=rows.reduce((s,r)=>s+r.goal,0), c=rows.reduce((s,r)=>s+r.count,0);
+  return {rows,total:{goal:g,count:c,left:Math.max(0,g-c),pct:g?c/g*100:0}};
+}
+const stamp=()=>{const b=new Date(new Date(LAST.fetched_at).getTime()+7*3600e3);return `${b.getUTCFullYear()+543}-${String(b.getUTCMonth()+1).padStart(2,'0')}-${String(b.getUTCDate()).padStart(2,'0')}`};
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+function downloadCSV(){
+  const {rows,total}=perfRows(), q=(v)=>`"${String(v).replace(/"/g,'""')}"`;
+  const L=[['ลำดับ','ตำบล','เป้าหมาย','ผลงาน','คงเหลือ','ร้อยละ']];
+  rows.forEach((r,i)=>L.push([i+1,r.name,r.goal,r.count,r.left,r.pct.toFixed(1)]));
+  L.push(['','รวมอำเภอ',total.goal,total.count,total.left,total.pct.toFixed(1)]);
+  L.push([]);L.push(['','ข้อมูล ณ '+thDT(LAST.fetched_at)]);L.push(['','เป้าหมาย = 30% ของประชากรอายุ 40 ปีขึ้นไป ตามแผนเร่งรัดฯ ปี 2570 · ผลงาน = จำนวนผู้คัดกรองในระบบ CheckPD']);
+  save(new Blob(['﻿'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),`ผลงานคัดกรองพาร์กินสัน_บ้านไร่_${stamp()}.csv`);
+}
+
+async function downloadPNG(){
+  await document.fonts.ready;
+  try{await Promise.all(['600 40px Prompt','700 40px Prompt','400 30px Sarabun','600 30px Sarabun'].map(f=>document.fonts.load(f,'ก')))}catch(e){}
+  const {rows,total}=perfRows();
+  const W=1800, P=56, rowH=136, head=380, kpiH=220, tblHead=118, foot=230;
+  const H=P+head+30+kpiH+40+tblHead+rows.length*rowH+130+foot;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
+  const C={bg:'#eef2f7',navy:'#1e3a8a',ink:'#17212f',mute:'#5b6676',blue:'#1d4ed8',red:'#b91c1c',green:'#16a34a',amber:'#f59e0b',redb:'#dc2626',line:'#e2e8f0',track:'#e2e8f0',sum:'#fef3c7'};
+  const col=(p)=>p>=20?C.green:p>=10?C.amber:C.redb;
+  const rr=(X,Y,w,h,r,fill)=>{x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=fill;x.fill()};
+  const T=(t,X,Y,font,fill,al='left')=>{x.font=font;x.fillStyle=fill;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(t,X,Y)};
+  const n=(v)=>Math.round(v).toLocaleString('th-TH'), pc=(v)=>v.toFixed(1)+'%';
+  x.fillStyle=C.bg; x.fillRect(0,0,W,H);
+  // header
+  let y=P; const g=x.createLinearGradient(P,0,W-P,0); g.addColorStop(0,'#1e3a8a'); g.addColorStop(1,'#2563eb');
+  x.save(); x.shadowColor='rgba(15,23,42,.18)'; x.shadowBlur=24; x.shadowOffsetY=6; rr(P,y,W-2*P,head,40,g); x.restore();
+  T('ผลการคัดกรองโรคพาร์กินสัน',P+64,y+125,'600 66px Prompt','#fff');
+  T('อำเภอบ้านไร่ จ.อุทัยธานี (รายตำบล)',P+64,y+222,'600 66px Prompt','#fff');
+  T('ข้อมูล ณ วันที่ '+thDT(LAST.fetched_at),P+64,y+305,'400 42px Sarabun','rgba(255,255,255,.9)');
+  // KPI cards
+  y+=head+30; const kw=(W-2*P-3*28)/4;
+  [['เป้าหมาย',n(total.goal),C.navy],['ผลงาน',n(total.count),C.blue],['คงเหลือ',n(total.left),C.red],['ร้อยละ',pc(total.pct),col(total.pct)]].forEach(([l,v,c],i)=>{
+    const X=P+i*(kw+28); x.save(); x.shadowColor='rgba(15,23,42,.08)'; x.shadowBlur=18; x.shadowOffsetY=4; rr(X,y,kw,kpiH,32,'#fff'); x.restore();
+    T(l,X+kw/2,y+75,'400 40px Sarabun',C.mute,'center'); T(v,X+kw/2,y+168,'700 80px Prompt',c,'center');
+  });
+  // table
+  y+=kpiH+40; const tw=W-2*P;
+  const cx={no:P+50,name:P+118,goal:P+940,count:P+1180,left:P+1420,pct:P+tw-24};
+  x.save(); x.beginPath(); x.roundRect(P,y,tw,tblHead+rows.length*rowH+130,32); x.clip();
+  x.fillStyle=C.navy; x.fillRect(P,y,tw,tblHead);
+  const hf='600 44px Prompt'; T('#',cx.no,y+76,hf,'#fff','center'); T('ตำบล',cx.name,y+76,hf,'#fff');
+  T('เป้าหมาย',cx.goal,y+76,hf,'#fff','right'); T('ผลงาน',cx.count,y+76,hf,'#fff','right'); T('คงเหลือ',cx.left,y+76,hf,'#fff','right'); T('ร้อยละ',cx.pct,y+76,hf,'#fff','right');
+  y+=tblHead;
+  rows.forEach((r,i)=>{
+    x.fillStyle=i%2?'#ffffff':'#f8fafc'; x.fillRect(P,y,tw,rowH); x.fillStyle=C.line; x.fillRect(P,y+rowH-2,tw,2);
+    T(String(i+1),cx.no,y+88,'400 46px Sarabun',C.mute,'center');
+    T(r.name,cx.name,y+70,'600 50px Prompt',C.ink);
+    const bw=550; rr(cx.name,y+96,bw,12,6,C.track); const fw=Math.max(5,Math.min(1,r.pct/100)*bw); rr(cx.name,y+96,fw,12,6,col(r.pct));
+    T(n(r.goal),cx.goal,y+88,'400 50px Sarabun',C.ink,'right'); T(n(r.count),cx.count,y+88,'600 50px Prompt',C.blue,'right');
+    T(n(r.left),cx.left,y+88,'400 50px Sarabun',C.red,'right'); T(pc(r.pct),cx.pct,y+88,'700 50px Prompt',col(r.pct),'right');
+    y+=rowH;
+  });
+  x.fillStyle=C.sum; x.fillRect(P,y,tw,130); x.fillStyle=C.navy; x.fillRect(P,y,tw,5);
+  T('รวมอำเภอ',cx.name,y+86,'700 56px Prompt',C.ink); T(n(total.goal),cx.goal,y+86,'700 56px Prompt',C.ink,'right');
+  T(n(total.count),cx.count,y+86,'700 56px Prompt',C.blue,'right'); T(n(total.left),cx.left,y+86,'700 56px Prompt',C.red,'right'); T(pc(total.pct),cx.pct,y+86,'700 56px Prompt',col(total.pct),'right');
+  x.restore(); y+=130+70;
+  const pop=LAST.rows.reduce((s,r)=>s+r.pop,0), ff='400 40px Sarabun';
+  T(`• เป้าหมาย = 30% ของประชากรอายุ 40 ปีขึ้นไป (${n(pop)} คน) ตามแผนเร่งรัดฯ ปี 2570`,P,y,ff,C.mute);
+  T('• ผลงาน = จำนวนผู้คัดกรองในระบบ CheckPD (checkpd.org)',P,y+62,ff,C.mute);
+  let lx=P; T('• เรียงตามร้อยละผลงาน',lx,y+124,ff,C.mute); x.font=ff; lx+=x.measureText('• เรียงตามร้อยละผลงาน').width+22;
+  [[C.green,'≥20%'],[C.amber,'10–19%'],[C.redb,'<10%']].forEach(([c,l])=>{x.beginPath();x.arc(lx+16,y+110,16,0,7);x.fillStyle=c;x.fill();lx+=42;T(l,lx,y+124,ff,C.mute);x.font=ff;lx+=x.measureText(l).width+28});
+  cv.toBlob(b=>save(b,`สรุปคัดกรองพาร์กินสัน_รายตำบล_${stamp()}.png`),'image/png');
+}
+$('dl-png').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{await downloadPNG()}finally{b.disabled=false}});
+$('dl-csv').addEventListener('click',downloadCSV);
+
 $('refresh').addEventListener('click',load);
 load();
 </script>
