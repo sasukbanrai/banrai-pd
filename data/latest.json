@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-05T16:34:07+00:00",
- "source_generated_at": "2026-12-05T16:34:05.245Z",
+ "fetched_at": "2026-12-05T23:29:04+00:00",
+ "source_generated_at": "2026-12-05T23:29:02.345Z",
  "districts": [
   {
    "name": "ทัพทัน",
@@ -14,23 +14,23 @@
   },
   {
    "name": "บ้านไร่",
-   "count": 1024,
-   "risk": 144,
+   "count": 1025,
+   "risk": 145,
    "normal": 807,
    "pending": 15,
    "no_test": 58,
    "complete": 872,
-   "partial": 94
+   "partial": 95
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 447,
-   "risk": 40,
-   "normal": 380,
+   "count": 451,
+   "risk": 41,
+   "normal": 383,
    "pending": 12,
    "no_test": 15,
-   "complete": 403,
-   "partial": 29
+   "complete": 405,
+   "partial": 31
   },
   {
    "name": "ลานสัก",
@@ -96,13 +96,13 @@
   },
   {
    "name": "ทัพหลวง",
-   "count": 184,
-   "risk": 24,
+   "count": 185,
+   "risk": 25,
    "normal": 139,
    "pending": 4,
    "no_test": 17,
    "complete": 145,
-   "partial": 22
+   "partial": 23
   },
   {
    "name": "หนองจอก",
