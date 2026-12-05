@@ -1,0 +1,23 @@
+name: อัปเดตข้อมูล CheckPD รายวัน
+on:
+  schedule:
+    - cron: "0 23 * * *"   # ทุกวัน 06:00 น. เวลาไทย
+  workflow_dispatch: {}     # กดรันเองได้จากแท็บ Actions
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_checkpd.py
+      - name: บันทึกข้อมูลใหม่
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "อัปเดตข้อมูล CheckPD $(TZ=Asia/Bangkok date +%F)"
+          git push

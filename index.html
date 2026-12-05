@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คัดกรองพาร์กินสัน บ้านไร่ เทียบรายอำเภอและรายตำบล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12171f);--panel:light-dark(#f3f5f8,#1b222c);--ink:light-dark(#18222f,#e6ebf1);--mute:light-dark(#5d6a7a,#9aa8b8);--line:light-dark(#e1e5ea,#2a3442);--accent:light-dark(#2f6db5,#6ea6e6);--bad:light-dark(#c8392f,#ff7b71);--warn:light-dark(#c98a00,#f0b93a);--ok:light-dark(#1f8a4c,#5fd08c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sarabun",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px max(4vw,14px) 48px;display:grid;gap:36px}
+h1{font-size:clamp(24px,3.4vw,34px);font-weight:600;line-height:1.25;margin:4px 0}
+h2{font-size:22px;font-weight:600;margin:0 0 4px}
+.mute{color:var(--mute);font-size:14px}
+.lead{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:8px}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status{font-size:14px;color:var(--mute)}.status.err{color:var(--bad)}
+.goal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px}
+.goal p{margin:0}.big{font-size:clamp(30px,4vw,40px);font-weight:600}
+.track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;max-width:520px}
+.track i{display:block;height:100%;background:var(--bad)}
+i.mid{background:var(--warn)!important}i.hi{background:var(--ok)!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:14px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tr.me td{background:var(--panel);font-weight:600}
+.mini{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-right:8px;background:light-dark(#c9d3df,#3a4656)}
+tr.me .mini{background:var(--accent)}
+td.bad{color:var(--bad)}
+.cov{display:inline-flex;align-items:center;gap:8px}
+.cov .t{width:80px;height:8px;background:var(--panel);border-radius:3px;overflow:hidden;display:inline-block}
+.cov .t i{display:block;height:100%;background:var(--bad)}
+.up{color:var(--ok);font-size:13px;margin-left:4px}
+footer{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mute">ที่มา: แดชบอร์ดสาธารณะ CheckPD (checkpd.org) จังหวัดอุทัยธานี · ยอดสะสม ไม่จำกัดช่วงวันที่</div>
+  <h1>คัดกรองพาร์กินสัน บ้านไร่ เทียบรายอำเภอและรายตำบล</h1>
+  <div class="bar">
+    <button id="refresh" type="button">อัปเดตข้อมูลล่าสุด</button>
+    <span id="status" class="status">กำลังโหลด…</span>
+  </div>
+</header>
+
+<section class="goal">
+  <div class="mute">เป้าหมายจังหวัด: คัดกรอง 30% ของประชากรอายุ 40 ปีขึ้นไป</div>
+  <p>บ้านไร่ครอบคลุมแล้ว <b class="big"><span id="g-pct">—</span>%</b> จากเป้า 30%</p>
+  <div class="track"><i id="g-bar" style="width:0"></i></div>
+  <p>คัดกรองแล้ว <b id="g-n">—</b> คน จากประชากร 40+ <b id="g-pop">—</b> คน · เป้า 30% คือ <b id="g-goal">—</b> คน · ยังขาดอีก <b id="g-gap">—</b> คน</p>
+  <small class="mute">นับเฉพาะ 13 ตำบลของบ้านไร่ ประชากรจากแผนเร่งรัดฯ (export_data_20261203) อำเภออื่นยังไม่มีข้อมูลประชากร จึงยังเทียบเป้า 30% รายอำเภอไม่ได้</small>
+</section>
+
+<section>
+  <h2>รายอำเภอ จังหวัดอุทัยธานี</h2>
+  <p class="lead">เรียงตามจำนวนผู้คัดกรอง แถวที่เน้นคือบ้านไร่ อัตราเสี่ยงที่สูงกว่าค่าเฉลี่ยของทุกอำเภอเป็นสีแดง ตัวเลขสีเขียวคือยอดที่เพิ่มขึ้นจากวันที่บันทึกครั้งก่อน</p>
+  <div class="scroll"><table>
+    <thead><tr><th>อำเภอ</th><th>คัดกรอง (คน)</th><th>เสี่ยง</th><th>เสี่ยง (%)</th><th>ปกติ</th><th>ยังไม่ประเมิน</th><th>ไม่ได้ทดสอบ</th><th>ทำครบ</th><th>ทำครบ (%)</th></tr></thead>
+    <tbody id="d-rows"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>รายตำบล อำเภอบ้านไร่ เทียบเป้า 30%</h2>
+  <p class="lead">เรียงจากความครอบคลุมต่ำสุด แถบแสดงความคืบหน้าสู่เป้า 30% ของประชากรอายุ 40 ปีขึ้นไปในตำบล อัตราเสี่ยงที่สูงกว่าค่าเฉลี่ยของบ้านไร่เป็นสีแดง (เฉพาะตำบลที่คัดกรองตั้งแต่ 30 คน)</p>
+  <div class="scroll"><table>
+    <thead><tr><th>ตำบล</th><th>ประชากร 40+</th><th>เป้า 30% (คน)</th><th>คัดกรอง (คน)</th><th>ครอบคลุม (%)</th><th>ยังขาด (คน)</th><th>เสี่ยง</th><th>เสี่ยง (%)</th><th>ยังไม่ประเมิน</th><th>ไม่ได้ทดสอบ</th><th>ทำครบ (%)</th></tr></thead>
+    <tbody id="t-rows"></tbody>
+  </table></div>
+  <p><small class="mute">แสดงเฉพาะ 13 ตำบลของบ้านไร่ ไม่รวมตำบลอุทัยใหม่ที่ CheckPD บันทึกไว้ในบ้านไร่ เพราะเป็นตำบลของ อ.เมืองอุทัยธานี</small></p>
+</section>
+
+<footer>
+  หน้านี้ดึงยอดจาก CheckPD ทุกครั้งที่เปิดหรือกดปุ่มอัปเดต ถ้าดึงไม่ได้จะแสดงยอดที่ระบบบันทึกไว้อัตโนมัติทุกเช้า 06:00 น.
+  ข้อมูลเป็นยอดรวมรายพื้นที่ ไม่มีข้อมูลรายบุคคล
+</footer>
+</div>
+
+<script>
+const API='https://pd-stats-backend-805525965561.asia-southeast1.run.app/api/public/dashboard-stats';
+const PROVINCE='อุทัยธานี', AREA='บ้านไร่', GOAL=30;
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const thDT=(iso)=>{const d=new Date(iso);if(isNaN(d))return '—';const b=new Date(d.getTime()+7*3600e3);
+  return `${b.getUTCDate()} ${TM[b.getUTCMonth()]} ${b.getUTCFullYear()+543} เวลา ${String(b.getUTCHours()).padStart(2,'0')}:${String(b.getUTCMinutes()).padStart(2,'0')} น.`};
+const nI=(v)=>v==null||isNaN(+v)?'—':Math.round(+v).toLocaleString('th-TH');
+const nP=(v)=>v==null||isNaN(+v)?'—':(+v).toFixed(1);
+const r1=(x)=>Math.round(x*10)/10;
+const cls=(v)=>v>=GOAL?'hi':v>=GOAL/2?'mid':'';
+const $=(id)=>document.getElementById(id);
+let targets=null, history=[];
+
+const KEEP=['name','count','risk','normal','pending','no_test','complete','partial'];
+const slim=(d)=>(d.child_breakdown||[]).map(c=>Object.fromEntries(KEEP.map(k=>[k,c[k]??0])));
+async function getJSON(url,ms=25000){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+
+async function live(){
+  const q=(o)=>API+'?'+new URLSearchParams(o);
+  const [p,a]=await Promise.all([getJSON(q({province:PROVINCE})),getJSON(q({province:PROVINCE,area:AREA}))]);
+  if(!p.child_breakdown?.length||!a.child_breakdown?.length)throw new Error('ข้อมูลว่าง');
+  return {fetched_at:new Date().toISOString(),districts:slim(p),tambons:slim(a)};
+}
+
+function prevCounts(kind){ // ยอดจากวันที่บันทึกก่อนวันนี้ (เวลาไทย)
+  const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+  const h=history.filter(x=>x.date<today).at(-1); return h?h[kind]:null;
+}
+
+function cell(tr,text,cl){const td=tr.insertCell();td.textContent=text;if(cl)td.className=cl;return td}
+
+function render(D){
+  // รายอำเภอ
+  const ds=D.districts.slice().sort((a,b)=>b.count-a.count);
+  const mx=Math.max(1,...ds.map(r=>r.count)), tot=ds.reduce((s,r)=>s+r.count,0), rk=ds.reduce((s,r)=>s+r.risk,0), avg=tot?rk/tot*100:0;
+  const pd=prevCounts('districts'); const tb=$('d-rows'); tb.replaceChildren();
+  ds.forEach(r=>{const tr=tb.insertRow(); if(r.name===AREA)tr.className='me';
+    cell(tr,r.name);
+    const c=tr.insertCell(), b=document.createElement('span'); b.className='mini'; b.style.width=Math.max(2,r.count/mx*90)+'px';
+    c.append(b,document.createTextNode(nI(r.count)));
+    if(pd&&pd[r.name]!=null&&r.count>pd[r.name]){const u=document.createElement('span');u.className='up';u.textContent='+'+nI(r.count-pd[r.name]);c.append(u)}
+    const rr=r.count?r1(r.risk/r.count*100):null;
+    cell(tr,nI(r.risk)); cell(tr,nP(rr),r.count>=30&&rr>avg?'bad':''); cell(tr,nI(r.normal)); cell(tr,nI(r.pending));
+    cell(tr,nI(r.no_test)); cell(tr,nI(r.complete)); cell(tr,nP(r.count?r.complete/r.count*100:null));
+  });
+  // รายตำบล
+  const by={}; D.tambons.forEach(t=>by[t.name]=t);
+  const pt=prevCounts('tambons');
+  const rows=targets.tambons.map(([name,pop,goal])=>{const t=by[name]||{count:0,risk:0,pending:0,no_test:0,complete:0};
+    return {name,pop,goal,...t,cov:r1(t.count/pop*100),gap:Math.max(0,goal-t.count)}}).sort((a,b)=>a.cov-b.cov);
+  const tt=rows.reduce((s,r)=>s+r.count,0), tr_=rows.reduce((s,r)=>s+r.risk,0), tavg=tt?tr_/tt*100:0;
+  const tb2=$('t-rows'); tb2.replaceChildren();
+  rows.forEach(r=>{const tr=tb2.insertRow();
+    cell(tr,r.name); cell(tr,nI(r.pop)); cell(tr,nI(r.goal));
+    const c=cell(tr,nI(r.count));
+    if(pt&&pt[r.name]!=null&&r.count>pt[r.name]){const u=document.createElement('span');u.className='up';u.textContent='+'+nI(r.count-pt[r.name]);c.append(u)}
+    const cv=tr.insertCell(), w=document.createElement('span'); w.className='cov';
+    const t=document.createElement('span'); t.className='t'; const i=document.createElement('i'); i.style.width=Math.min(100,r.cov/GOAL*100)+'%'; if(cls(r.cov))i.className=cls(r.cov);
+    t.append(i); const n=document.createElement('span'); n.textContent=nP(r.cov); w.append(t,n); cv.append(w);
+    cell(tr,nI(r.gap)); cell(tr,nI(r.risk));
+    const rr=r.count?r1(r.risk/r.count*100):null; cell(tr,nP(rr),r.count>=30&&rr>tavg?'bad':'');
+    cell(tr,nI(r.pending)); cell(tr,nI(r.no_test)); cell(tr,nP(r.count?r.complete/r.count*100:null));
+  });
+  // กล่องเป้าหมาย
+  const pop=rows.reduce((s,r)=>s+r.pop,0), goal=Math.round(pop*GOAL/100), cov=pop?r1(tt/pop*100):0;
+  $('g-pct').textContent=nP(cov); $('g-n').textContent=nI(tt); $('g-pop').textContent=nI(pop);
+  $('g-goal').textContent=nI(goal); $('g-gap').textContent=nI(Math.max(0,goal-tt));
+  const gb=$('g-bar'); gb.style.width=Math.min(100,cov/GOAL*100)+'%'; gb.className=cls(cov);
+}
+
+async function load(){
+  const btn=$('refresh'), st=$('status'); btn.disabled=true; st.className='status'; st.textContent='กำลังดึงข้อมูลจาก CheckPD…';
+  try{
+    if(!targets){[targets,history]=await Promise.all([getJSON('data/targets.json'),getJSON('data/history.json').catch(()=>[])])}
+    try{const D=await live(); render(D); st.textContent='ข้อมูลสด ณ '+thDT(D.fetched_at)}
+    catch(e){const D=await getJSON('data/latest.json'); render(D); st.className='status err';
+      st.textContent='ดึงข้อมูลสดไม่สำเร็จ แสดงยอดที่บันทึกไว้ ณ '+thDT(D.fetched_at)}
+  }catch(e){st.className='status err'; st.textContent='โหลดข้อมูลไม่สำเร็จ ลองกดอัปเดตอีกครั้ง'}
+  finally{btn.disabled=false}
+}
+$('refresh').addEventListener('click',load);
+load();
+</script>
+</body>
+</html>
