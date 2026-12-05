@@ -3,87 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>คัดกรองพาร์กินสัน บ้านไร่ เทียบรายอำเภอและรายตำบล</title>
+<title>คัดกรองพาร์กินสัน อำเภอบ้านไร่</title>
+<meta name="description" content="ติดตามการคัดกรองพาร์กินสัน อำเภอบ้านไร่ จังหวัดอุทัยธานี เทียบเป้า 30% ข้อมูลจาก CheckPD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12171f);--panel:light-dark(#f3f5f8,#1b222c);--ink:light-dark(#18222f,#e6ebf1);--mute:light-dark(#5d6a7a,#9aa8b8);--line:light-dark(#e1e5ea,#2a3442);--accent:light-dark(#2f6db5,#6ea6e6);--bad:light-dark(#c8392f,#ff7b71);--warn:light-dark(#c98a00,#f0b93a);--ok:light-dark(#1f8a4c,#5fd08c)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sarabun",system-ui,sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:28px max(4vw,14px) 48px;display:grid;gap:36px}
-h1{font-size:clamp(24px,3.4vw,34px);font-weight:600;line-height:1.25;margin:4px 0}
-h2{font-size:22px;font-weight:600;margin:0 0 4px}
-.mute{color:var(--mute);font-size:14px}
-.lead{color:var(--mute);margin:0 0 14px;max-width:75ch}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:8px}
-button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-.status{font-size:14px;color:var(--mute)}.status.err{color:var(--bad)}
-.goal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px}
-.goal p{margin:0}.big{font-size:clamp(30px,4vw,40px);font-weight:600}
-.track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;max-width:520px}
-.track i{display:block;height:100%;background:var(--bad)}
-i.mid{background:var(--warn)!important}i.hi{background:var(--ok)!important}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{font-weight:600;color:var(--mute);font-size:14px;vertical-align:bottom}
+:root{
+  color-scheme:light;
+  --bg:#f4f6fa;--card:#ffffff;--ink:#17212f;--ink2:#4f5d6e;--mute:#7a8696;--line:#e4e8ee;--soft:#eef2f7;
+  --brand:#1f5fae;--brand2:#2f7fd8;--series:#257de0;--series-dim:#c7d3e2;
+  --good:#1a8a4a;--warn:#c27c00;--bad:#d1453b;
+  --hero1:#123a6b;--hero2:#1f6aa8;--hero3:#2a9d8f;
+  --shadow:0 1px 2px rgba(16,30,54,.06),0 6px 18px rgba(16,30,54,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#0f141b;--card:#171e28;--ink:#e8edf3;--ink2:#b3bfcc;--mute:#8693a3;--line:#283342;--soft:#1f2834;
+  --brand:#5b9be6;--brand2:#7cb2f0;--series:#338ced;--series-dim:#36465a;
+  --good:#3fbf74;--warn:#e0a43a;--bad:#ef6b62;
+  --hero1:#0d2747;--hero2:#15477a;--hero3:#1c6f66;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:"Prompt","Sarabun",sans-serif}
+.num{font-variant-numeric:tabular-nums}
+
+/* ส่วนหัว */
+.hero{background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 60%,var(--hero3) 100%);color:#fff;padding:36px max(4vw,16px) 92px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,0) 70%)}
+.hero .in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:14px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:14px 0 6px;font-weight:600;text-wrap:balance}
+.hero p{margin:0;color:rgba(255,255,255,.82);max-width:60ch}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:20px}
+.btn{font:600 15px "Prompt",sans-serif;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--hero1);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.7;cursor:wait}
+.btn svg{width:18px;height:18px}.btn.spin svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7ee0a3;box-shadow:0 0 0 3px rgba(126,224,163,.25)}
+.pill.err .dot{background:#ffb4ad;box-shadow:0 0 0 3px rgba(255,180,173,.25)}
+
+.main{max-width:1180px;margin:-64px auto 0;padding:0 max(4vw,16px) 48px;display:grid;gap:22px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(18px,2.4vw,26px)}
+.card h2{font-size:20px;font-weight:600;margin:0 0 2px}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+
+/* การ์ดตัวเลข */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:18px 20px}
+.kpi .lb{color:var(--ink2);font-size:14px;display:flex;align-items:center;gap:8px}
+.kpi .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--brand)}
+.kpi .ic svg{width:17px;height:17px}
+.kpi .v{font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15;margin-top:10px}
+.kpi .v small{font-size:15px;color:var(--mute);font-weight:500;margin-left:4px}
+.kpi .ft{font-size:13px;color:var(--mute);margin-top:4px}
+.up{color:var(--good);font-weight:600}
+
+/* เป้าหมาย */
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center}
+@media(max-width:700px){.goal{grid-template-columns:minmax(0,1fr)}}
+.goal .big{font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1;color:var(--brand)}
+.goal .big small{font-size:20px;color:var(--mute);font-weight:500}
+.meter{position:relative;height:18px;background:var(--soft);border-radius:9px;margin:18px 0 8px;overflow:visible}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.meter .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.goal .facts{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px}
+@media(max-width:700px){.goal .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}}
+.goal .facts div{font-size:13px;color:var(--mute)}
+.goal .facts b{display:block;font:600 22px "Prompt",sans-serif;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* กราฟแท่งแนวนอน */
+.hbars{display:grid;gap:6px;position:relative}
+.hb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:12px;align-items:center;font-size:15px;padding:3px 6px;border-radius:8px;cursor:default}
+.hb:hover{background:var(--soft)}
+.hb .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{position:relative;height:16px}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--series-dim);transition:width .6s ease}
+.hb.me .tr i{background:var(--series)}
+.hb.me{font-weight:600}
+.hb.solid .tr i{background:var(--series)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.hb .tr .gl{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed var(--ink2);opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.legend i.dash{width:0;height:14px;border-left:2px dashed var(--ink2);border-radius:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+@media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hb{grid-template-columns:7.2em minmax(0,1fr) 4.6em;gap:8px;font-size:14px}}
+
+/* ตาราง */
+.scroll{overflow-x:auto;margin:0 -6px;padding:0 6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:500 13px "Prompt",sans-serif;color:var(--mute);background:var(--soft);position:sticky;top:0}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
 th:first-child,td:first-child{text-align:left}
-tr.me td{background:var(--panel);font-weight:600}
-.mini{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-right:8px;background:light-dark(#c9d3df,#3a4656)}
-tr.me .mini{background:var(--accent)}
-td.bad{color:var(--bad)}
+tbody tr:hover td{background:var(--soft)}
+tr.me td{font-weight:600}
+tr.me td:first-child{box-shadow:inset 3px 0 0 var(--series)}
+td .inc{color:var(--good);font-size:12px;font-weight:600;margin-left:6px}
+td.bad{color:var(--bad);font-weight:600}
 .cov{display:inline-flex;align-items:center;gap:8px}
-.cov .t{width:80px;height:8px;background:var(--panel);border-radius:3px;overflow:hidden;display:inline-block}
-.cov .t i{display:block;height:100%;background:var(--bad)}
-.up{color:var(--ok);font-size:13px;margin-left:4px}
-footer{color:var(--mute);font-size:13px}
+.cov .t{width:70px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;display:inline-block}
+.cov .t i{display:block;height:100%;border-radius:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}.tag.good{color:var(--good)}
+
+.tip{position:fixed;pointer-events:none;z-index:50;background:var(--ink);color:var(--card);font-size:13px;line-height:1.5;padding:8px 11px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;max-width:260px}
+.tip b{font-family:"Prompt",sans-serif}
+
+footer{color:var(--mute);font-size:13px;text-align:center;padding:4px 16px 32px;max-width:760px;margin:0 auto}
+footer a{color:var(--brand)}
+.skel{color:transparent!important;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:6px}
+@keyframes sk{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <div class="mute">ที่มา: แดชบอร์ดสาธารณะ CheckPD (checkpd.org) จังหวัดอุทัยธานี · ยอดสะสม ไม่จำกัดช่วงวันที่</div>
-  <h1>คัดกรองพาร์กินสัน บ้านไร่ เทียบรายอำเภอและรายตำบล</h1>
-  <div class="bar">
-    <button id="refresh" type="button">อัปเดตข้อมูลล่าสุด</button>
-    <span id="status" class="status">กำลังโหลด…</span>
+<header class="hero"><div class="in">
+  <span class="eyebrow">🧠 โครงการคัดกรองพาร์กินสัน · จังหวัดอุทัยธานี</span>
+  <h1>คัดกรองพาร์กินสัน อำเภอบ้านไร่</h1>
+  <p>ติดตามยอดคัดกรองรายตำบลเทียบเป้า 30% ของประชากรอายุ 40 ปีขึ้นไป และเทียบกับอำเภออื่นในจังหวัด ข้อมูลจาก CheckPD</p>
+  <div class="toolbar">
+    <button class="btn" id="refresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>อัปเดตข้อมูลล่าสุด</button>
+    <span class="pill" id="pill"><span class="dot"></span><span id="status">กำลังโหลด…</span></span>
   </div>
-</header>
+</div></header>
 
-<section class="goal">
-  <div class="mute">เป้าหมายจังหวัด: คัดกรอง 30% ของประชากรอายุ 40 ปีขึ้นไป</div>
-  <p>บ้านไร่ครอบคลุมแล้ว <b class="big"><span id="g-pct">—</span>%</b> จากเป้า 30%</p>
-  <div class="track"><i id="g-bar" style="width:0"></i></div>
-  <p>คัดกรองแล้ว <b id="g-n">—</b> คน จากประชากร 40+ <b id="g-pop">—</b> คน · เป้า 30% คือ <b id="g-goal">—</b> คน · ยังขาดอีก <b id="g-gap">—</b> คน</p>
-  <small class="mute">นับเฉพาะ 13 ตำบลของบ้านไร่ ประชากรจากแผนเร่งรัดฯ (export_data_20261203) อำเภออื่นยังไม่มีข้อมูลประชากร จึงยังเทียบเป้า 30% รายอำเภอไม่ได้</small>
-</section>
+<main class="main">
 
-<section>
-  <h2>รายอำเภอ จังหวัดอุทัยธานี</h2>
-  <p class="lead">เรียงตามจำนวนผู้คัดกรอง แถวที่เน้นคือบ้านไร่ อัตราเสี่ยงที่สูงกว่าค่าเฉลี่ยของทุกอำเภอเป็นสีแดง ตัวเลขสีเขียวคือยอดที่เพิ่มขึ้นจากวันที่บันทึกครั้งก่อน</p>
-  <div class="scroll"><table>
-    <thead><tr><th>อำเภอ</th><th>คัดกรอง (คน)</th><th>เสี่ยง</th><th>เสี่ยง (%)</th><th>ปกติ</th><th>ยังไม่ประเมิน</th><th>ไม่ได้ทดสอบ</th><th>ทำครบ</th><th>ทำครบ (%)</th></tr></thead>
-    <tbody id="d-rows"></tbody>
-  </table></div>
-</section>
+  <section class="kpis">
+    <div class="card kpi"><div class="lb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.5 3.5 5.2"/></svg></span>คัดกรองแล้ว (13 ตำบล)</div>
+      <div class="v num"><span id="k-n" class="skel">0000</span><small>คน</small></div><div class="ft" id="k-n-ft">&nbsp;</div></div>
+    <div class="card kpi"><div class="lb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span>ความครอบคลุม</div>
+      <div class="v num"><span id="k-cov" class="skel">0.0</span><small>%</small></div><div class="ft">เป้าหมาย 30%</div></div>
+    <div class="card kpi"><div class="lb"><span class="ic" style="color:var(--bad)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></span>ผลเสี่ยง</div>
+      <div class="v num"><span id="k-risk" class="skel">000</span><small>คน</small></div><div class="ft" id="k-risk-ft">&nbsp;</div></div>
+    <div class="card kpi"><div class="lb"><span class="ic" style="color:var(--good)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg></span>ทำแบบทดสอบครบ</div>
+      <div class="v num"><span id="k-done" class="skel">00.0</span><small>%</small></div><div class="ft">ของผู้คัดกรองทั้งหมด</div></div>
+  </section>
 
-<section>
-  <h2>รายตำบล อำเภอบ้านไร่ เทียบเป้า 30%</h2>
-  <p class="lead">เรียงจากความครอบคลุมต่ำสุด แถบแสดงความคืบหน้าสู่เป้า 30% ของประชากรอายุ 40 ปีขึ้นไปในตำบล อัตราเสี่ยงที่สูงกว่าค่าเฉลี่ยของบ้านไร่เป็นสีแดง (เฉพาะตำบลที่คัดกรองตั้งแต่ 30 คน)</p>
-  <div class="scroll"><table>
-    <thead><tr><th>ตำบล</th><th>ประชากร 40+</th><th>เป้า 30% (คน)</th><th>คัดกรอง (คน)</th><th>ครอบคลุม (%)</th><th>ยังขาด (คน)</th><th>เสี่ยง</th><th>เสี่ยง (%)</th><th>ยังไม่ประเมิน</th><th>ไม่ได้ทดสอบ</th><th>ทำครบ (%)</th></tr></thead>
-    <tbody id="t-rows"></tbody>
-  </table></div>
-  <p><small class="mute">แสดงเฉพาะ 13 ตำบลของบ้านไร่ ไม่รวมตำบลอุทัยใหม่ที่ CheckPD บันทึกไว้ในบ้านไร่ เพราะเป็นตำบลของ อ.เมืองอุทัยธานี</small></p>
-</section>
+  <section class="card" id="goal">
+    <div class="goal">
+      <div>
+        <h2>ความคืบหน้าสู่เป้าหมาย 30%</h2>
+        <p class="sub">คัดกรองประชากรอายุ 40 ปีขึ้นไปของอำเภอบ้านไร่ให้ได้ 30%</p>
+        <div class="big num"><span id="g-pct">—</span><small>% จากเป้า 30%</small></div>
+        <div class="meter"><i id="g-bar" style="width:0"></i></div>
+        <div class="meter scale" style="height:auto;background:none;margin:0"><span>0%</span><span>10%</span><span>20%</span><span>30% เป้า</span></div>
+      </div>
+      <div class="facts">
+        <div>ประชากร 40+<b class="num" id="g-pop">—</b></div>
+        <div>เป้า 30%<b class="num" id="g-goal">—</b></div>
+        <div>ยังขาดอีก<b class="num" id="g-gap" style="color:var(--bad)">—</b></div>
+      </div>
+    </div>
+    <p class="note">นับเฉพาะ 13 ตำบลของบ้านไร่ · ประชากรจากแผนเร่งรัดฯ (export_data_20261203) · อำเภออื่นยังไม่มีข้อมูลประชากร จึงยังเทียบเป้า 30% รายอำเภอไม่ได้</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="tambon-chart">
+      <h2>ความครอบคลุมรายตำบล</h2>
+      <p class="sub">ร้อยละของประชากร 40+ ที่คัดกรองแล้ว เรียงจากมากไปน้อย ชี้ที่แท่งเพื่อดูรายละเอียด</p>
+      <div class="legend"><span><i style="background:var(--series)"></i>ครอบคลุม (%)</span><span><i class="dash"></i>เป้า 30%</span></div>
+      <div class="hbars" id="t-bars"></div>
+    </section>
+    <section class="card" id="district-chart">
+      <h2>เทียบอำเภอในจังหวัดอุทัยธานี</h2>
+      <p class="sub">จำนวนผู้คัดกรองสะสม (คน) แท่งสีน้ำเงินคือบ้านไร่</p>
+      <div class="hbars" id="d-bars"></div>
+    </section>
+  </div>
+
+  <section class="card" id="tambons">
+    <h2>รายตำบล อำเภอบ้านไร่</h2>
+    <p class="sub">เรียงจากความครอบคลุมต่ำสุด · อัตราเสี่ยงสีแดง = สูงกว่าค่าเฉลี่ยบ้านไร่ (เฉพาะตำบลที่คัดกรองตั้งแต่ 30 คน) · ตัวเลขสีเขียว = ยอดที่เพิ่มจากวันที่บันทึกครั้งก่อน</p>
+    <div class="scroll"><table>
+      <thead><tr><th>ตำบล</th><th>สถานะ</th><th>ประชากร 40+</th><th>เป้า 30%</th><th>คัดกรอง</th><th>ครอบคลุม (%)</th><th>ยังขาด</th><th>เสี่ยง</th><th>เสี่ยง (%)</th><th>ยังไม่ประเมิน</th><th>ไม่ได้ทดสอบ</th><th>ทำครบ (%)</th></tr></thead>
+      <tbody id="t-rows"></tbody>
+    </table></div>
+    <p class="note">ไม่รวมตำบลอุทัยใหม่ที่ CheckPD บันทึกไว้ในบ้านไร่ เพราะเป็นตำบลของ อ.เมืองอุทัยธานี · สถานะ: ต่ำกว่า 5% = เร่งด่วน, 5–15% = ต้องเร่ง, 15% ขึ้นไป = ใกล้เป้า</p>
+  </section>
+
+  <section class="card" id="districts">
+    <h2>รายอำเภอ จังหวัดอุทัยธานี</h2>
+    <p class="sub">เรียงตามจำนวนผู้คัดกรอง · อัตราเสี่ยงสีแดง = สูงกว่าค่าเฉลี่ยทุกอำเภอ</p>
+    <div class="scroll"><table>
+      <thead><tr><th>อำเภอ</th><th>คัดกรอง</th><th>เสี่ยง</th><th>เสี่ยง (%)</th><th>ปกติ</th><th>ยังไม่ประเมิน</th><th>ไม่ได้ทดสอบ</th><th>ทำครบ</th><th>ทำครบ (%)</th></tr></thead>
+      <tbody id="d-rows"></tbody>
+    </table></div>
+  </section>
+</main>
 
 <footer>
-  หน้านี้ดึงยอดจาก CheckPD ทุกครั้งที่เปิดหรือกดปุ่มอัปเดต ถ้าดึงไม่ได้จะแสดงยอดที่ระบบบันทึกไว้อัตโนมัติทุกเช้า 06:00 น.
-  ข้อมูลเป็นยอดรวมรายพื้นที่ ไม่มีข้อมูลรายบุคคล
+  ข้อมูลจากแดชบอร์ดสาธารณะ <a href="https://checkpd.org/" rel="noopener">CheckPD</a> (ยอดสะสม ไม่จำกัดช่วงวันที่) ดึงใหม่ทุกครั้งที่เปิดหน้าหรือกดปุ่มอัปเดต
+  ถ้าดึงไม่ได้จะแสดงยอดที่ระบบบันทึกไว้ทุกเช้า 06:00 น. · ข้อมูลเป็นยอดรวมรายพื้นที่ ไม่มีข้อมูลรายบุคคล
 </footer>
-</div>
+<div class="tip" id="tip"></div>
 
 <script>
 const API='https://pd-stats-backend-805525965561.asia-southeast1.run.app/api/public/dashboard-stats';
@@ -91,80 +213,110 @@ const PROVINCE='อุทัยธานี', AREA='บ้านไร่', GOAL
 const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const thDT=(iso)=>{const d=new Date(iso);if(isNaN(d))return '—';const b=new Date(d.getTime()+7*3600e3);
   return `${b.getUTCDate()} ${TM[b.getUTCMonth()]} ${b.getUTCFullYear()+543} เวลา ${String(b.getUTCHours()).padStart(2,'0')}:${String(b.getUTCMinutes()).padStart(2,'0')} น.`};
+const thD=(s)=>{const[y,m,d]=s.split('-').map(Number);return `${d} ${TM[m-1]}`};
 const nI=(v)=>v==null||isNaN(+v)?'—':Math.round(+v).toLocaleString('th-TH');
 const nP=(v)=>v==null||isNaN(+v)?'—':(+v).toFixed(1);
 const r1=(x)=>Math.round(x*10)/10;
-const cls=(v)=>v>=GOAL?'hi':v>=GOAL/2?'mid':'';
 const $=(id)=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const status=(v)=>v>=15?['good','ใกล้เป้า']:v>=5?['warn','ต้องเร่ง']:['bad','เร่งด่วน'];
+const statusColor=(v)=>`var(--${status(v)[0]})`;
 let targets=null, history=[];
 
 const KEEP=['name','count','risk','normal','pending','no_test','complete','partial'];
 const slim=(d)=>(d.child_breakdown||[]).map(c=>Object.fromEntries(KEEP.map(k=>[k,c[k]??0])));
 async function getJSON(url,ms=25000){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);
   try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
-
 async function live(){
   const q=(o)=>API+'?'+new URLSearchParams(o);
   const [p,a]=await Promise.all([getJSON(q({province:PROVINCE})),getJSON(q({province:PROVINCE,area:AREA}))]);
   if(!p.child_breakdown?.length||!a.child_breakdown?.length)throw new Error('ข้อมูลว่าง');
   return {fetched_at:new Date().toISOString(),districts:slim(p),tambons:slim(a)};
 }
+function prevSnap(){const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);return history.filter(x=>x.date<today).at(-1)||null}
 
-function prevCounts(kind){ // ยอดจากวันที่บันทึกก่อนวันนี้ (เวลาไทย)
-  const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
-  const h=history.filter(x=>x.date<today).at(-1); return h?h[kind]:null;
-}
+// tooltip
+const tip=$('tip');
+function bindTip(node,html){node.addEventListener('mousemove',e=>{tip.replaceChildren(...html());tip.style.opacity=1;
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'});
+  node.addEventListener('mouseleave',()=>tip.style.opacity=0)}
+const line=(...parts)=>{const d=el('div');parts.forEach(p=>d.append(typeof p==='string'?document.createTextNode(p):p));return d};
 
 function cell(tr,text,cl){const td=tr.insertCell();td.textContent=text;if(cl)td.className=cl;return td}
+function inc(td,now,prev){if(prev!=null&&now>prev)td.append(el('span','inc','+'+nI(now-prev)))}
 
 function render(D){
-  // รายอำเภอ
-  const ds=D.districts.slice().sort((a,b)=>b.count-a.count);
-  const mx=Math.max(1,...ds.map(r=>r.count)), tot=ds.reduce((s,r)=>s+r.count,0), rk=ds.reduce((s,r)=>s+r.risk,0), avg=tot?rk/tot*100:0;
-  const pd=prevCounts('districts'); const tb=$('d-rows'); tb.replaceChildren();
-  ds.forEach(r=>{const tr=tb.insertRow(); if(r.name===AREA)tr.className='me';
-    cell(tr,r.name);
-    const c=tr.insertCell(), b=document.createElement('span'); b.className='mini'; b.style.width=Math.max(2,r.count/mx*90)+'px';
-    c.append(b,document.createTextNode(nI(r.count)));
-    if(pd&&pd[r.name]!=null&&r.count>pd[r.name]){const u=document.createElement('span');u.className='up';u.textContent='+'+nI(r.count-pd[r.name]);c.append(u)}
-    const rr=r.count?r1(r.risk/r.count*100):null;
-    cell(tr,nI(r.risk)); cell(tr,nP(rr),r.count>=30&&rr>avg?'bad':''); cell(tr,nI(r.normal)); cell(tr,nI(r.pending));
-    cell(tr,nI(r.no_test)); cell(tr,nI(r.complete)); cell(tr,nP(r.count?r.complete/r.count*100:null));
-  });
-  // รายตำบล
+  const prev=prevSnap(), pt=prev?.tambons, pd=prev?.districts;
   const by={}; D.tambons.forEach(t=>by[t.name]=t);
-  const pt=prevCounts('tambons');
   const rows=targets.tambons.map(([name,pop,goal])=>{const t=by[name]||{count:0,risk:0,pending:0,no_test:0,complete:0};
-    return {name,pop,goal,...t,cov:r1(t.count/pop*100),gap:Math.max(0,goal-t.count)}}).sort((a,b)=>a.cov-b.cov);
-  const tt=rows.reduce((s,r)=>s+r.count,0), tr_=rows.reduce((s,r)=>s+r.risk,0), tavg=tt?tr_/tt*100:0;
-  const tb2=$('t-rows'); tb2.replaceChildren();
-  rows.forEach(r=>{const tr=tb2.insertRow();
-    cell(tr,r.name); cell(tr,nI(r.pop)); cell(tr,nI(r.goal));
-    const c=cell(tr,nI(r.count));
-    if(pt&&pt[r.name]!=null&&r.count>pt[r.name]){const u=document.createElement('span');u.className='up';u.textContent='+'+nI(r.count-pt[r.name]);c.append(u)}
-    const cv=tr.insertCell(), w=document.createElement('span'); w.className='cov';
-    const t=document.createElement('span'); t.className='t'; const i=document.createElement('i'); i.style.width=Math.min(100,r.cov/GOAL*100)+'%'; if(cls(r.cov))i.className=cls(r.cov);
-    t.append(i); const n=document.createElement('span'); n.textContent=nP(r.cov); w.append(t,n); cv.append(w);
+    return {...t,name,pop,goal,cov:r1(t.count/pop*100),gap:Math.max(0,goal-t.count)}});
+  const tt=rows.reduce((s,r)=>s+r.count,0), trk=rows.reduce((s,r)=>s+r.risk,0), tdone=rows.reduce((s,r)=>s+r.complete,0);
+  const pop=rows.reduce((s,r)=>s+r.pop,0), goal=Math.round(pop*GOAL/100), cov=pop?r1(tt/pop*100):0, tavg=tt?trk/tt*100:0;
+
+  // KPI
+  for(const id of ['k-n','k-cov','k-risk','k-done'])$(id).classList.remove('skel');
+  $('k-n').textContent=nI(tt); $('k-cov').textContent=nP(cov); $('k-risk').textContent=nI(trk); $('k-done').textContent=nP(tt?tdone/tt*100:null);
+  $('k-risk-ft').textContent=`คิดเป็น ${nP(tavg)}% ของผู้คัดกรอง`;
+  const ft=$('k-n-ft'); ft.replaceChildren();
+  if(pt){const p=Object.entries(pt).filter(([k])=>targets.tambons.some(t=>t[0]===k)).reduce((s,[,v])=>s+v,0);
+    if(tt>p){ft.append(el('span','up','+'+nI(tt-p)),document.createTextNode(` คน จาก ${thD(prev.date)}`))}else ft.textContent=`เท่าเดิมจาก ${thD(prev.date)}`}
+
+  // goal
+  $('g-pct').textContent=nP(cov); $('g-pop').textContent=nI(pop); $('g-goal').textContent=nI(goal); $('g-gap').textContent=nI(Math.max(0,goal-tt));
+  requestAnimationFrame(()=>$('g-bar').style.width=Math.min(100,cov/GOAL*100)+'%');
+
+  // tambon bars (coverage, goal line)
+  const scaleMax=Math.max(GOAL*1.1,...rows.map(r=>r.cov));
+  const tb=$('t-bars'); tb.replaceChildren();
+  rows.slice().sort((a,b)=>b.cov-a.cov).forEach(r=>{
+    const row=el('div','hb'); const tr=el('div','tr'); const bar=el('i'); bar.style.width='0';
+    const gl=el('span','gl'); gl.style.left=(GOAL/scaleMax*100)+'%'; tr.append(bar,gl);
+    row.append(el('span','n',r.name),tr,el('span','v',nP(r.cov)+'%')); row.classList.add('solid'); tb.append(row);
+    requestAnimationFrame(()=>bar.style.width=Math.max(.6,r.cov/scaleMax*100)+'%');
+    bindTip(row,()=>[line(el('b',null,'ต.'+r.name)),line(`คัดกรอง ${nI(r.count)} จาก ${nI(r.pop)} คน`),line(`ครอบคลุม ${nP(r.cov)}% · ยังขาด ${nI(r.gap)} คน`),line(`สถานะ: ${status(r.cov)[1]}`)]);
+  });
+
+  // district bars
+  const ds=D.districts.slice().sort((a,b)=>b.count-a.count), mx=Math.max(1,...ds.map(r=>r.count));
+  const db=$('d-bars'); db.replaceChildren();
+  ds.forEach(r=>{const row=el('div','hb'+(r.name===AREA?' me':'')); const tr=el('div','tr'); const bar=el('i'); bar.style.width='0'; tr.append(bar);
+    row.append(el('span','n',r.name),tr,el('span','v',nI(r.count))); db.append(row);
+    requestAnimationFrame(()=>bar.style.width=Math.max(.6,r.count/mx*100)+'%');
+    bindTip(row,()=>[line(el('b',null,'อ.'+r.name)),line(`คัดกรอง ${nI(r.count)} คน`),line(`เสี่ยง ${nI(r.risk)} คน (${nP(r.count?r.risk/r.count*100:null)}%)`),line(`ทำครบ ${nP(r.count?r.complete/r.count*100:null)}%`)]);
+  });
+
+  // tambon table
+  const t2=$('t-rows'); t2.replaceChildren();
+  rows.slice().sort((a,b)=>a.cov-b.cov).forEach(r=>{const tr=t2.insertRow();
+    cell(tr,r.name);
+    const [sc,sl]=status(r.cov); const st=tr.insertCell(); st.append(el('span','tag '+sc,sl));
+    cell(tr,nI(r.pop)); cell(tr,nI(r.goal)); inc(cell(tr,nI(r.count)),r.count,pt?.[r.name]);
+    const cv=tr.insertCell(), w=el('span','cov'), t=el('span','t'), i=el('i'); i.style.width=Math.min(100,r.cov/GOAL*100)+'%'; i.style.background=statusColor(r.cov);
+    t.append(i); w.append(t,el('span',null,nP(r.cov))); cv.append(w);
     cell(tr,nI(r.gap)); cell(tr,nI(r.risk));
     const rr=r.count?r1(r.risk/r.count*100):null; cell(tr,nP(rr),r.count>=30&&rr>tavg?'bad':'');
     cell(tr,nI(r.pending)); cell(tr,nI(r.no_test)); cell(tr,nP(r.count?r.complete/r.count*100:null));
   });
-  // กล่องเป้าหมาย
-  const pop=rows.reduce((s,r)=>s+r.pop,0), goal=Math.round(pop*GOAL/100), cov=pop?r1(tt/pop*100):0;
-  $('g-pct').textContent=nP(cov); $('g-n').textContent=nI(tt); $('g-pop').textContent=nI(pop);
-  $('g-goal').textContent=nI(goal); $('g-gap').textContent=nI(Math.max(0,goal-tt));
-  const gb=$('g-bar'); gb.style.width=Math.min(100,cov/GOAL*100)+'%'; gb.className=cls(cov);
+
+  // district table
+  const tot=ds.reduce((s,r)=>s+r.count,0), rk=ds.reduce((s,r)=>s+r.risk,0), avg=tot?rk/tot*100:0;
+  const d2=$('d-rows'); d2.replaceChildren();
+  ds.forEach(r=>{const tr=d2.insertRow(); if(r.name===AREA)tr.className='me';
+    cell(tr,r.name); inc(cell(tr,nI(r.count)),r.count,pd?.[r.name]);
+    const rr=r.count?r1(r.risk/r.count*100):null;
+    cell(tr,nI(r.risk)); cell(tr,nP(rr),r.count>=30&&rr>avg?'bad':''); cell(tr,nI(r.normal)); cell(tr,nI(r.pending));
+    cell(tr,nI(r.no_test)); cell(tr,nI(r.complete)); cell(tr,nP(r.count?r.complete/r.count*100:null));
+  });
 }
 
 async function load(){
-  const btn=$('refresh'), st=$('status'); btn.disabled=true; st.className='status'; st.textContent='กำลังดึงข้อมูลจาก CheckPD…';
+  const btn=$('refresh'), st=$('status'), pill=$('pill'); btn.disabled=true; btn.classList.add('spin'); pill.classList.remove('err'); st.textContent='กำลังดึงข้อมูลจาก CheckPD…';
   try{
     if(!targets){[targets,history]=await Promise.all([getJSON('data/targets.json'),getJSON('data/history.json').catch(()=>[])])}
     try{const D=await live(); render(D); st.textContent='ข้อมูลสด ณ '+thDT(D.fetched_at)}
-    catch(e){const D=await getJSON('data/latest.json'); render(D); st.className='status err';
-      st.textContent='ดึงข้อมูลสดไม่สำเร็จ แสดงยอดที่บันทึกไว้ ณ '+thDT(D.fetched_at)}
-  }catch(e){st.className='status err'; st.textContent='โหลดข้อมูลไม่สำเร็จ ลองกดอัปเดตอีกครั้ง'}
-  finally{btn.disabled=false}
+    catch(e){const D=await getJSON('data/latest.json'); render(D); pill.classList.add('err'); st.textContent='ดึงข้อมูลสดไม่ได้ แสดงยอดที่บันทึกไว้ ณ '+thDT(D.fetched_at)}
+  }catch(e){pill.classList.add('err'); st.textContent='โหลดข้อมูลไม่สำเร็จ ลองกดอัปเดตอีกครั้ง'}
+  finally{btn.disabled=false; btn.classList.remove('spin')}
 }
 $('refresh').addEventListener('click',load);
 load();
