@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-06T23:29:13+00:00",
- "source_generated_at": "2026-12-06T23:29:11.382Z",
+ "fetched_at": "2026-12-07T23:44:42+00:00",
+ "source_generated_at": "2026-12-07T23:44:40.653Z",
  "districts": [
   {
    "name": "ทัพทัน",
@@ -14,32 +14,32 @@
   },
   {
    "name": "บ้านไร่",
-   "count": 1028,
-   "risk": 145,
-   "normal": 809,
+   "count": 1034,
+   "risk": 146,
+   "normal": 815,
    "pending": 15,
-   "no_test": 59,
-   "complete": 874,
+   "no_test": 58,
+   "complete": 881,
    "partial": 95
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 521,
-   "risk": 53,
-   "normal": 438,
-   "pending": 13,
+   "count": 638,
+   "risk": 67,
+   "normal": 537,
+   "pending": 17,
    "no_test": 17,
-   "complete": 474,
-   "partial": 30
+   "complete": 588,
+   "partial": 33
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 202,
-   "risk": 22,
-   "normal": 144,
+   "count": 208,
+   "risk": 23,
+   "normal": 148,
    "pending": 21,
-   "no_test": 15,
-   "complete": 173,
+   "no_test": 16,
+   "complete": 178,
    "partial": 14
   },
   {
@@ -74,12 +74,12 @@
   },
   {
    "name": "เมืองอุทัยธานี",
-   "count": 43,
-   "risk": 3,
+   "count": 44,
+   "risk": 4,
    "normal": 30,
    "pending": 2,
    "no_test": 8,
-   "complete": 32,
+   "complete": 33,
    "partial": 3
   }
  ],
@@ -96,12 +96,12 @@
   },
   {
    "name": "ทัพหลวง",
-   "count": 188,
-   "risk": 25,
-   "normal": 141,
+   "count": 194,
+   "risk": 26,
+   "normal": 147,
    "pending": 4,
-   "no_test": 18,
-   "complete": 147,
+   "no_test": 17,
+   "complete": 154,
    "partial": 23
   },
   {
