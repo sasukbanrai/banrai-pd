@@ -1,118 +1,118 @@
 {
- "fetched_at": "2026-12-08T23:45:41+00:00",
- "source_generated_at": "2026-12-08T23:45:39.988Z",
+ "fetched_at": "2026-12-09T23:47:35+00:00",
+ "source_generated_at": "2026-12-09T23:47:34.184Z",
  "districts": [
   {
    "name": "ทัพทัน",
-   "count": 1711,
+   "count": 1712,
    "risk": 109,
-   "normal": 1569,
+   "normal": 1570,
    "pending": 18,
    "no_test": 15,
-   "complete": 1457,
+   "complete": 1458,
    "partial": 239
   },
   {
    "name": "บ้านไร่",
-   "count": 1130,
-   "risk": 161,
-   "normal": 883,
+   "count": 1198,
+   "risk": 175,
+   "normal": 938,
    "pending": 23,
-   "no_test": 63,
-   "complete": 964,
+   "no_test": 62,
+   "complete": 1033,
    "partial": 103
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 753,
-   "risk": 82,
-   "normal": 631,
+   "count": 836,
+   "risk": 91,
+   "normal": 705,
    "pending": 24,
    "no_test": 16,
-   "complete": 696,
-   "partial": 41
+   "complete": 777,
+   "partial": 43
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 355,
-   "risk": 29,
-   "normal": 224,
-   "pending": 50,
-   "no_test": 52,
-   "complete": 259,
-   "partial": 44
+   "count": 473,
+   "risk": 37,
+   "normal": 273,
+   "pending": 64,
+   "no_test": 99,
+   "complete": 318,
+   "partial": 56
   },
   {
    "name": "ลานสัก",
-   "count": 245,
-   "risk": 37,
-   "normal": 175,
-   "pending": 20,
-   "no_test": 13,
-   "complete": 211,
+   "count": 384,
+   "risk": 47,
+   "normal": 288,
+   "pending": 33,
+   "no_test": 16,
+   "complete": 347,
    "partial": 21
   },
   {
    "name": "หนองฉาง",
-   "count": 156,
-   "risk": 19,
-   "normal": 112,
+   "count": 159,
+   "risk": 21,
+   "normal": 113,
    "pending": 12,
    "no_test": 13,
-   "complete": 119,
-   "partial": 24
+   "complete": 121,
+   "partial": 25
   },
   {
    "name": "ห้วยคต",
-   "count": 62,
+   "count": 63,
    "risk": 10,
    "normal": 43,
    "pending": 7,
-   "no_test": 2,
+   "no_test": 3,
    "complete": 54,
    "partial": 6
   },
   {
    "name": "เมืองอุทัยธานี",
-   "count": 47,
+   "count": 51,
    "risk": 4,
-   "normal": 32,
+   "normal": 36,
    "pending": 2,
    "no_test": 9,
-   "complete": 35,
+   "complete": 39,
    "partial": 3
   }
  ],
  "tambons": [
   {
    "name": "บ้านไร่",
-   "count": 213,
+   "count": 219,
    "risk": 31,
-   "normal": 175,
+   "normal": 180,
    "pending": 3,
-   "no_test": 4,
-   "complete": 189,
+   "no_test": 5,
+   "complete": 194,
    "partial": 20
   },
   {
-   "name": "ทัพหลวง",
-   "count": 201,
-   "risk": 28,
-   "normal": 151,
-   "pending": 5,
-   "no_test": 17,
-   "complete": 161,
-   "partial": 23
+   "name": "หนองจอก",
+   "count": 211,
+   "risk": 17,
+   "normal": 183,
+   "pending": 2,
+   "no_test": 9,
+   "complete": 187,
+   "partial": 15
   },
   {
-   "name": "หนองจอก",
-   "count": 190,
-   "risk": 15,
-   "normal": 167,
-   "pending": 2,
-   "no_test": 6,
-   "complete": 169,
-   "partial": 15
+   "name": "ทัพหลวง",
+   "count": 205,
+   "risk": 30,
+   "normal": 156,
+   "pending": 5,
+   "no_test": 14,
+   "complete": 168,
+   "partial": 23
   },
   {
    "name": "ห้วยแห้ง",
@@ -135,13 +135,23 @@
    "partial": 3
   },
   {
+   "name": "หูช้าง",
+   "count": 82,
+   "risk": 15,
+   "normal": 61,
+   "pending": 3,
+   "no_test": 3,
+   "complete": 75,
+   "partial": 4
+  },
+  {
    "name": "เมืองการุ้ง",
    "count": 74,
    "risk": 14,
-   "normal": 53,
+   "normal": 54,
    "pending": 1,
-   "no_test": 6,
-   "complete": 57,
+   "no_test": 5,
+   "complete": 58,
    "partial": 11
   },
   {
@@ -165,16 +175,6 @@
    "partial": 5
   },
   {
-   "name": "หูช้าง",
-   "count": 56,
-   "risk": 10,
-   "normal": 39,
-   "pending": 4,
-   "no_test": 3,
-   "complete": 48,
-   "partial": 5
-  },
-  {
    "name": "เจ้าวัด",
    "count": 29,
    "risk": 8,
@@ -186,22 +186,22 @@
   },
   {
    "name": "บ้านบึง",
-   "count": 11,
-   "risk": 2,
-   "normal": 7,
+   "count": 14,
+   "risk": 5,
+   "normal": 8,
    "pending": 1,
-   "no_test": 1,
-   "complete": 9,
+   "no_test": 0,
+   "complete": 13,
    "partial": 1
   },
   {
    "name": "แก่นมะกรูด",
-   "count": 5,
+   "count": 6,
    "risk": 0,
-   "normal": 5,
+   "normal": 6,
    "pending": 0,
    "no_test": 0,
-   "complete": 3,
+   "complete": 4,
    "partial": 2
   },
   {
