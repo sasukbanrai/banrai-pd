@@ -1,7 +1,17 @@
 {
- "fetched_at": "2026-12-12T23:49:06+00:00",
- "source_generated_at": "2026-12-12T23:49:04.459Z",
+ "fetched_at": "2026-12-13T23:44:40+00:00",
+ "source_generated_at": "2026-12-13T23:44:38.309Z",
  "districts": [
+  {
+   "name": "บ้านไร่",
+   "count": 1758,
+   "risk": 236,
+   "normal": 1400,
+   "pending": 55,
+   "no_test": 67,
+   "complete": 1565,
+   "partial": 126
+  },
   {
    "name": "ทัพทัน",
    "count": 1714,
@@ -13,54 +23,44 @@
    "partial": 239
   },
   {
-   "name": "บ้านไร่",
-   "count": 1646,
-   "risk": 217,
-   "normal": 1327,
-   "pending": 35,
-   "no_test": 67,
-   "complete": 1457,
-   "partial": 122
-  },
-  {
    "name": "หนองขาหย่าง",
-   "count": 1056,
-   "risk": 138,
-   "normal": 868,
-   "pending": 32,
-   "no_test": 18,
-   "complete": 990,
-   "partial": 48
+   "count": 1136,
+   "risk": 147,
+   "normal": 932,
+   "pending": 38,
+   "no_test": 19,
+   "complete": 1067,
+   "partial": 50
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 622,
-   "risk": 55,
-   "normal": 417,
-   "pending": 77,
-   "no_test": 73,
-   "complete": 493,
-   "partial": 56
+   "count": 654,
+   "risk": 61,
+   "normal": 448,
+   "pending": 76,
+   "no_test": 69,
+   "complete": 530,
+   "partial": 55
   },
   {
    "name": "ลานสัก",
-   "count": 465,
-   "risk": 61,
-   "normal": 352,
-   "pending": 33,
+   "count": 506,
+   "risk": 74,
+   "normal": 382,
+   "pending": 31,
    "no_test": 19,
-   "complete": 425,
-   "partial": 21
+   "complete": 465,
+   "partial": 22
   },
   {
    "name": "หนองฉาง",
-   "count": 159,
-   "risk": 21,
+   "count": 160,
+   "risk": 22,
    "normal": 113,
    "pending": 12,
    "no_test": 13,
-   "complete": 121,
-   "partial": 25
+   "complete": 123,
+   "partial": 24
   },
   {
    "name": "ห้วยคต",
@@ -74,114 +74,114 @@
   },
   {
    "name": "เมืองอุทัยธานี",
-   "count": 54,
+   "count": 55,
    "risk": 4,
-   "normal": 39,
+   "normal": 40,
    "pending": 3,
    "no_test": 8,
-   "complete": 42,
+   "complete": 43,
    "partial": 4
   }
  ],
  "tambons": [
   {
    "name": "หนองจอก",
-   "count": 374,
-   "risk": 31,
-   "normal": 329,
+   "count": 411,
+   "risk": 40,
+   "normal": 357,
    "pending": 4,
    "no_test": 10,
-   "complete": 347,
+   "complete": 384,
    "partial": 17
   },
   {
    "name": "บ้านไร่",
-   "count": 247,
-   "risk": 33,
-   "normal": 206,
-   "pending": 3,
+   "count": 258,
+   "risk": 35,
+   "normal": 214,
+   "pending": 4,
    "no_test": 5,
-   "complete": 222,
+   "complete": 233,
    "partial": 20
   },
   {
    "name": "ทัพหลวง",
-   "count": 212,
+   "count": 213,
    "risk": 31,
-   "normal": 162,
+   "normal": 163,
    "pending": 5,
    "no_test": 14,
-   "complete": 175,
+   "complete": 176,
    "partial": 23
   },
   {
    "name": "หูช้าง",
-   "count": 147,
-   "risk": 21,
-   "normal": 118,
+   "count": 153,
+   "risk": 23,
+   "normal": 122,
    "pending": 4,
    "no_test": 4,
-   "complete": 134,
-   "partial": 9
-  },
-  {
-   "name": "ห้วยแห้ง",
-   "count": 135,
-   "risk": 28,
-   "normal": 85,
-   "pending": 6,
-   "no_test": 16,
-   "complete": 109,
+   "complete": 139,
    "partial": 10
   },
   {
-   "name": "หนองบ่มกล้วย",
-   "count": 113,
-   "risk": 14,
-   "normal": 96,
-   "pending": 0,
-   "no_test": 3,
-   "complete": 107,
-   "partial": 3
+   "name": "ห้วยแห้ง",
+   "count": 137,
+   "risk": 28,
+   "normal": 87,
+   "pending": 6,
+   "no_test": 16,
+   "complete": 111,
+   "partial": 10
   },
   {
    "name": "บ้านบึง",
-   "count": 90,
-   "risk": 18,
-   "normal": 67,
-   "pending": 4,
+   "count": 123,
+   "risk": 21,
+   "normal": 82,
+   "pending": 19,
    "no_test": 1,
-   "complete": 82,
-   "partial": 7
+   "complete": 113,
+   "partial": 9
+  },
+  {
+   "name": "หนองบ่มกล้วย",
+   "count": 120,
+   "risk": 14,
+   "normal": 101,
+   "pending": 2,
+   "no_test": 3,
+   "complete": 114,
+   "partial": 3
   },
   {
    "name": "เมืองการุ้ง",
-   "count": 90,
+   "count": 92,
    "risk": 15,
-   "normal": 68,
+   "normal": 70,
    "pending": 2,
    "no_test": 5,
-   "complete": 73,
+   "complete": 75,
    "partial": 12
   },
   {
    "name": "คอกควาย",
-   "count": 74,
-   "risk": 10,
-   "normal": 60,
-   "pending": 3,
+   "count": 78,
+   "risk": 12,
+   "normal": 61,
+   "pending": 4,
    "no_test": 1,
-   "complete": 66,
-   "partial": 7
+   "complete": 69,
+   "partial": 8
   },
   {
    "name": "วังหิน",
-   "count": 60,
+   "count": 61,
    "risk": 2,
-   "normal": 54,
+   "normal": 55,
    "pending": 0,
    "no_test": 4,
-   "complete": 51,
+   "complete": 52,
    "partial": 5
   },
   {
