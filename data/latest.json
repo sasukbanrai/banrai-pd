@@ -1,16 +1,16 @@
 {
- "fetched_at": "2026-12-23T23:25:00+00:00",
- "source_generated_at": "2026-12-23T23:24:58.496Z",
+ "fetched_at": "2026-12-24T23:26:22+00:00",
+ "source_generated_at": "2026-12-24T23:26:20.779Z",
  "districts": [
   {
    "name": "บ้านไร่",
-   "count": 2307,
-   "risk": 318,
-   "normal": 1812,
-   "pending": 97,
-   "no_test": 80,
-   "complete": 2071,
-   "partial": 156
+   "count": 2350,
+   "risk": 323,
+   "normal": 1844,
+   "pending": 101,
+   "no_test": 82,
+   "complete": 2106,
+   "partial": 162
   },
   {
    "name": "ทัพทัน",
@@ -24,42 +24,42 @@
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 1525,
-   "risk": 202,
-   "normal": 1250,
-   "pending": 55,
-   "no_test": 18,
-   "complete": 1449,
-   "partial": 58
+   "count": 1612,
+   "risk": 213,
+   "normal": 1320,
+   "pending": 62,
+   "no_test": 17,
+   "complete": 1528,
+   "partial": 67
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 1081,
-   "risk": 104,
-   "normal": 798,
-   "pending": 114,
-   "no_test": 65,
-   "complete": 912,
-   "partial": 104
+   "count": 1133,
+   "risk": 110,
+   "normal": 848,
+   "pending": 112,
+   "no_test": 63,
+   "complete": 968,
+   "partial": 102
   },
   {
    "name": "ลานสัก",
-   "count": 1076,
-   "risk": 155,
-   "normal": 858,
-   "pending": 36,
-   "no_test": 27,
-   "complete": 1003,
+   "count": 1118,
+   "risk": 154,
+   "normal": 897,
+   "pending": 38,
+   "no_test": 29,
+   "complete": 1043,
    "partial": 46
   },
   {
    "name": "หนองฉาง",
-   "count": 168,
+   "count": 170,
    "risk": 24,
-   "normal": 117,
+   "normal": 119,
    "pending": 14,
    "no_test": 13,
-   "complete": 129,
+   "complete": 131,
    "partial": 26
   },
   {
@@ -74,104 +74,104 @@
   },
   {
    "name": "เมืองอุทัยธานี",
-   "count": 61,
+   "count": 65,
    "risk": 4,
-   "normal": 44,
+   "normal": 49,
    "pending": 4,
-   "no_test": 9,
-   "complete": 48,
-   "partial": 4
+   "no_test": 8,
+   "complete": 51,
+   "partial": 6
   }
  ],
  "tambons": [
   {
    "name": "หนองจอก",
-   "count": 506,
+   "count": 508,
    "risk": 49,
-   "normal": 434,
+   "normal": 436,
    "pending": 9,
    "no_test": 14,
-   "complete": 475,
+   "complete": 477,
    "partial": 17
   },
   {
    "name": "บ้านไร่",
-   "count": 322,
+   "count": 326,
    "risk": 44,
-   "normal": 255,
+   "normal": 259,
    "pending": 14,
    "no_test": 9,
-   "complete": 288,
-   "partial": 25
+   "complete": 291,
+   "partial": 26
   },
   {
    "name": "ทัพหลวง",
-   "count": 249,
-   "risk": 35,
-   "normal": 195,
+   "count": 266,
+   "risk": 37,
+   "normal": 209,
    "pending": 7,
-   "no_test": 12,
-   "complete": 209,
-   "partial": 28
+   "no_test": 13,
+   "complete": 222,
+   "partial": 31
   },
   {
    "name": "ห้วยแห้ง",
-   "count": 199,
-   "risk": 41,
-   "normal": 134,
+   "count": 204,
+   "risk": 42,
+   "normal": 138,
    "pending": 8,
    "no_test": 16,
-   "complete": 167,
-   "partial": 16
+   "complete": 171,
+   "partial": 17
   },
   {
    "name": "หูช้าง",
-   "count": 184,
+   "count": 185,
    "risk": 28,
    "normal": 147,
    "pending": 5,
-   "no_test": 4,
+   "no_test": 5,
    "complete": 168,
    "partial": 12
   },
   {
+   "name": "หนองบ่มกล้วย",
+   "count": 165,
+   "risk": 28,
+   "normal": 129,
+   "pending": 5,
+   "no_test": 3,
+   "complete": 158,
+   "partial": 4
+  },
+  {
    "name": "บ้านบึง",
-   "count": 162,
+   "count": 164,
    "risk": 25,
-   "normal": 115,
+   "normal": 117,
    "pending": 21,
    "no_test": 1,
-   "complete": 152,
+   "complete": 154,
    "partial": 9
   },
   {
-   "name": "หนองบ่มกล้วย",
-   "count": 160,
-   "risk": 27,
-   "normal": 126,
-   "pending": 4,
-   "no_test": 3,
-   "complete": 154,
-   "partial": 3
-  },
-  {
    "name": "เจ้าวัด",
-   "count": 138,
-   "risk": 26,
+   "count": 142,
+   "risk": 27,
    "normal": 94,
-   "pending": 13,
+   "pending": 16,
    "no_test": 5,
-   "complete": 126,
+   "complete": 130,
    "partial": 7
   },
   {
    "name": "เมืองการุ้ง",
-   "count": 102,
+   "count": 103,
    "risk": 16,
-   "normal": 77,
+   "normal": 78,
    "pending": 3,
    "no_test": 6,
-   "complete": 84,
+   "complete": 85,
    "partial": 12
   },
   {
