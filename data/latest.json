@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-25T23:21:04+00:00",
- "source_generated_at": "2026-12-25T23:21:02.359Z",
+ "fetched_at": "2026-12-26T23:15:40+00:00",
+ "source_generated_at": "2026-12-26T23:15:37.895Z",
  "districts": [
   {
    "name": "บ้านไร่",
-   "count": 2386,
-   "risk": 329,
-   "normal": 1876,
+   "count": 2404,
+   "risk": 332,
+   "normal": 1890,
    "pending": 101,
-   "no_test": 80,
-   "complete": 2142,
+   "no_test": 81,
+   "complete": 2159,
    "partial": 164
   },
   {
@@ -24,33 +24,33 @@
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 1681,
-   "risk": 219,
-   "normal": 1385,
-   "pending": 60,
+   "count": 1713,
+   "risk": 224,
+   "normal": 1408,
+   "pending": 64,
    "no_test": 17,
-   "complete": 1598,
-   "partial": 66
+   "complete": 1628,
+   "partial": 68
   },
   {
    "name": "ลานสัก",
-   "count": 1255,
-   "risk": 171,
-   "normal": 1009,
-   "pending": 42,
-   "no_test": 33,
-   "complete": 1168,
-   "partial": 54
+   "count": 1303,
+   "risk": 176,
+   "normal": 1052,
+   "pending": 45,
+   "no_test": 30,
+   "complete": 1218,
+   "partial": 55
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 1151,
-   "risk": 112,
-   "normal": 867,
+   "count": 1164,
+   "risk": 114,
+   "normal": 878,
    "pending": 110,
    "no_test": 62,
-   "complete": 987,
-   "partial": 102
+   "complete": 998,
+   "partial": 104
   },
   {
    "name": "หนองฉาง",
@@ -96,32 +96,32 @@
   },
   {
    "name": "บ้านไร่",
-   "count": 327,
-   "risk": 45,
-   "normal": 259,
+   "count": 330,
+   "risk": 46,
+   "normal": 261,
    "pending": 14,
    "no_test": 9,
-   "complete": 292,
+   "complete": 295,
    "partial": 26
   },
   {
    "name": "ทัพหลวง",
-   "count": 278,
+   "count": 281,
    "risk": 41,
-   "normal": 217,
+   "normal": 220,
    "pending": 8,
    "no_test": 12,
-   "complete": 233,
+   "complete": 236,
    "partial": 33
   },
   {
    "name": "ห้วยแห้ง",
-   "count": 215,
-   "risk": 42,
-   "normal": 149,
+   "count": 222,
+   "risk": 44,
+   "normal": 154,
    "pending": 8,
    "no_test": 16,
-   "complete": 182,
+   "complete": 189,
    "partial": 17
   },
   {
@@ -136,12 +136,12 @@
   },
   {
    "name": "บ้านบึง",
-   "count": 170,
-   "risk": 25,
-   "normal": 123,
+   "count": 173,
+   "risk": 26,
+   "normal": 125,
    "pending": 21,
    "no_test": 1,
-   "complete": 159,
+   "complete": 162,
    "partial": 10
   },
   {
@@ -157,8 +157,8 @@
   {
    "name": "เจ้าวัด",
    "count": 142,
-   "risk": 28,
-   "normal": 93,
+   "risk": 27,
+   "normal": 94,
    "pending": 16,
    "no_test": 5,
    "complete": 130,
