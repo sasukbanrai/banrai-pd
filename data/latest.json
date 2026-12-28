@@ -1,26 +1,26 @@
 {
- "fetched_at": "2026-12-27T23:17:27+00:00",
- "source_generated_at": "2026-12-27T23:17:25.662Z",
+ "fetched_at": "2026-12-28T23:27:41+00:00",
+ "source_generated_at": "2026-12-28T23:27:39.963Z",
  "districts": [
   {
    "name": "บ้านไร่",
-   "count": 2424,
-   "risk": 336,
-   "normal": 1907,
+   "count": 2465,
+   "risk": 343,
+   "normal": 1940,
    "pending": 100,
-   "no_test": 81,
-   "complete": 2175,
+   "no_test": 82,
+   "complete": 2215,
    "partial": 168
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 1727,
-   "risk": 225,
-   "normal": 1419,
-   "pending": 66,
-   "no_test": 17,
-   "complete": 1641,
-   "partial": 69
+   "count": 1758,
+   "risk": 228,
+   "normal": 1444,
+   "pending": 70,
+   "no_test": 16,
+   "complete": 1670,
+   "partial": 72
   },
   {
    "name": "ทัพทัน",
@@ -34,23 +34,23 @@
   },
   {
    "name": "ลานสัก",
-   "count": 1363,
-   "risk": 188,
-   "normal": 1100,
+   "count": 1400,
+   "risk": 195,
+   "normal": 1129,
    "pending": 47,
-   "no_test": 28,
-   "complete": 1276,
+   "no_test": 29,
+   "complete": 1312,
    "partial": 59
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 1206,
-   "risk": 121,
-   "normal": 914,
-   "pending": 110,
-   "no_test": 61,
-   "complete": 1043,
-   "partial": 102
+   "count": 1218,
+   "risk": 124,
+   "normal": 923,
+   "pending": 111,
+   "no_test": 60,
+   "complete": 1055,
+   "partial": 103
   },
   {
    "name": "หนองฉาง",
@@ -96,32 +96,32 @@
   },
   {
    "name": "บ้านไร่",
-   "count": 333,
+   "count": 334,
    "risk": 46,
-   "normal": 264,
+   "normal": 265,
    "pending": 14,
    "no_test": 9,
-   "complete": 295,
+   "complete": 296,
    "partial": 29
   },
   {
    "name": "ทัพหลวง",
-   "count": 287,
-   "risk": 42,
-   "normal": 225,
+   "count": 290,
+   "risk": 43,
+   "normal": 227,
    "pending": 8,
    "no_test": 12,
-   "complete": 241,
+   "complete": 244,
    "partial": 34
   },
   {
    "name": "ห้วยแห้ง",
-   "count": 227,
-   "risk": 45,
-   "normal": 158,
+   "count": 254,
+   "risk": 50,
+   "normal": 180,
    "pending": 8,
    "no_test": 16,
-   "complete": 194,
+   "complete": 221,
    "partial": 17
   },
   {
@@ -136,12 +136,12 @@
   },
   {
    "name": "บ้านบึง",
-   "count": 173,
-   "risk": 26,
-   "normal": 125,
+   "count": 177,
+   "risk": 27,
+   "normal": 127,
    "pending": 21,
-   "no_test": 1,
-   "complete": 162,
+   "no_test": 2,
+   "complete": 165,
    "partial": 10
   },
   {
@@ -166,12 +166,12 @@
   },
   {
    "name": "เมืองการุ้ง",
-   "count": 103,
+   "count": 105,
    "risk": 16,
-   "normal": 78,
+   "normal": 80,
    "pending": 3,
    "no_test": 6,
-   "complete": 85,
+   "complete": 87,
    "partial": 12
   },
   {
