@@ -1,26 +1,26 @@
 {
- "fetched_at": "2026-12-29T23:21:11+00:00",
- "source_generated_at": "2026-12-29T23:21:09.235Z",
+ "fetched_at": "2026-12-30T23:23:17+00:00",
+ "source_generated_at": "2026-12-30T23:23:15.984Z",
  "districts": [
   {
    "name": "บ้านไร่",
-   "count": 2518,
-   "risk": 355,
-   "normal": 1977,
-   "pending": 103,
+   "count": 2537,
+   "risk": 361,
+   "normal": 1989,
+   "pending": 104,
    "no_test": 83,
-   "complete": 2262,
+   "complete": 2281,
    "partial": 173
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 1772,
-   "risk": 228,
-   "normal": 1456,
+   "count": 1780,
+   "risk": 231,
+   "normal": 1461,
    "pending": 72,
    "no_test": 16,
-   "complete": 1684,
-   "partial": 72
+   "complete": 1691,
+   "partial": 73
   },
   {
    "name": "ทัพทัน",
@@ -34,22 +34,22 @@
   },
   {
    "name": "ลานสัก",
-   "count": 1427,
-   "risk": 198,
-   "normal": 1148,
+   "count": 1447,
+   "risk": 203,
+   "normal": 1163,
    "pending": 52,
    "no_test": 29,
-   "complete": 1338,
+   "complete": 1358,
    "partial": 60
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 1223,
+   "count": 1230,
    "risk": 124,
-   "normal": 928,
-   "pending": 111,
-   "no_test": 60,
-   "complete": 1060,
+   "normal": 933,
+   "pending": 115,
+   "no_test": 58,
+   "complete": 1069,
    "partial": 103
   },
   {
@@ -86,43 +86,43 @@
  "tambons": [
   {
    "name": "หนองจอก",
-   "count": 516,
+   "count": 517,
    "risk": 49,
    "normal": 444,
-   "pending": 9,
+   "pending": 10,
    "no_test": 14,
    "complete": 485,
-   "partial": 17
+   "partial": 18
   },
   {
    "name": "บ้านไร่",
-   "count": 335,
+   "count": 337,
    "risk": 46,
-   "normal": 265,
+   "normal": 267,
    "pending": 16,
    "no_test": 8,
-   "complete": 296,
+   "complete": 298,
    "partial": 31
   },
   {
-   "name": "ทัพหลวง",
-   "count": 293,
-   "risk": 44,
-   "normal": 229,
-   "pending": 8,
-   "no_test": 12,
-   "complete": 247,
-   "partial": 34
-  },
-  {
    "name": "ห้วยแห้ง",
-   "count": 293,
-   "risk": 58,
-   "normal": 209,
+   "count": 300,
+   "risk": 61,
+   "normal": 213,
    "pending": 9,
    "no_test": 17,
-   "complete": 256,
+   "complete": 263,
    "partial": 20
+  },
+  {
+   "name": "ทัพหลวง",
+   "count": 298,
+   "risk": 45,
+   "normal": 234,
+   "pending": 7,
+   "no_test": 12,
+   "complete": 253,
+   "partial": 33
   },
   {
    "name": "หูช้าง",
@@ -156,12 +156,12 @@
   },
   {
    "name": "เจ้าวัด",
-   "count": 143,
-   "risk": 27,
+   "count": 145,
+   "risk": 28,
    "normal": 96,
-   "pending": 15,
+   "pending": 16,
    "no_test": 5,
-   "complete": 131,
+   "complete": 133,
    "partial": 7
   },
   {
