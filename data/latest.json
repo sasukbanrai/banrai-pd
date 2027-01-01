@@ -1,26 +1,26 @@
 {
- "fetched_at": "2026-12-31T23:22:27+00:00",
- "source_generated_at": "2026-12-31T23:22:25.802Z",
+ "fetched_at": "2027-01-01T23:18:57+00:00",
+ "source_generated_at": "2027-01-01T23:18:55.939Z",
  "districts": [
   {
    "name": "บ้านไร่",
-   "count": 2546,
-   "risk": 362,
-   "normal": 1996,
-   "pending": 105,
+   "count": 2551,
+   "risk": 363,
+   "normal": 1998,
+   "pending": 107,
    "no_test": 83,
-   "complete": 2290,
-   "partial": 173
+   "complete": 2294,
+   "partial": 174
   },
   {
    "name": "หนองขาหย่าง",
-   "count": 1793,
-   "risk": 231,
-   "normal": 1471,
+   "count": 1796,
+   "risk": 232,
+   "normal": 1473,
    "pending": 75,
    "no_test": 16,
-   "complete": 1701,
-   "partial": 76
+   "complete": 1703,
+   "partial": 77
   },
   {
    "name": "ทัพทัน",
@@ -34,23 +34,23 @@
   },
   {
    "name": "ลานสัก",
-   "count": 1454,
-   "risk": 204,
-   "normal": 1168,
+   "count": 1458,
+   "risk": 207,
+   "normal": 1169,
    "pending": 53,
    "no_test": 29,
-   "complete": 1365,
+   "complete": 1369,
    "partial": 60
   },
   {
    "name": "สว่างอารมณ์",
-   "count": 1232,
+   "count": 1234,
    "risk": 126,
-   "normal": 937,
-   "pending": 112,
+   "normal": 940,
+   "pending": 111,
    "no_test": 57,
-   "complete": 1073,
-   "partial": 102
+   "complete": 1076,
+   "partial": 101
   },
   {
    "name": "หนองฉาง",
@@ -96,23 +96,23 @@
   },
   {
    "name": "บ้านไร่",
-   "count": 339,
+   "count": 340,
    "risk": 46,
-   "normal": 269,
+   "normal": 270,
    "pending": 16,
    "no_test": 8,
-   "complete": 300,
+   "complete": 301,
    "partial": 31
   },
   {
    "name": "ห้วยแห้ง",
-   "count": 306,
-   "risk": 62,
-   "normal": 218,
-   "pending": 9,
+   "count": 310,
+   "risk": 63,
+   "normal": 219,
+   "pending": 11,
    "no_test": 17,
-   "complete": 269,
-   "partial": 20
+   "complete": 271,
+   "partial": 22
   },
   {
    "name": "ทัพหลวง",
@@ -121,8 +121,8 @@
    "normal": 234,
    "pending": 7,
    "no_test": 12,
-   "complete": 253,
-   "partial": 33
+   "complete": 254,
+   "partial": 32
   },
   {
    "name": "หูช้าง",
